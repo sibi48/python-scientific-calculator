@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Scientific Calculator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Scientific Calculator">
+      <header class="calc-header">
+        <div class="header-left">
+          <span class="badge">Python Scientific</span>
+          <span id="status-pills" class="status-pills">DEG · DEC</span>
+        </div>
+        <button
+          type="button"
+          id="history-toggle"
+          class="history-toggle"
+          aria-expanded="false"
+          aria-controls="history-panel"
+        >
+          History
+        </button>
+      </header>
+
+      <div class="display" role="region" aria-live="polite" aria-label="Calculator display">
+        <div id="expression" class="expression">&nbsp;</div>
+        <div id="screen" class="screen">0</div>
+        <div id="alt-value" class="alt-value">&nbsp;</div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Scientific calculator keypad">
+        <!-- Row 1: Modes & Clear -->
+        <button type="button" class="btn btn-mode" id="btn-2nd" data-action="second">2nd</button>
+        <button type="button" class="btn btn-mode" id="btn-angle" data-action="angle">DEG</button>
+        <button type="button" class="btn btn-mode" id="btn-format" data-action="format">DEC</button>
+        <button type="button" class="btn btn-mode" data-action="convert" title="Convert between fraction and decimal">F&harr;D</button>
+        <button type="button" class="btn btn-danger" data-action="clear" aria-label="All clear">AC</button>
+
+        <!-- Row 2: Trig & Logarithms -->
+        <button type="button" class="btn btn-sci" data-fn="sin" data-fn2="asin" data-label="sin" data-label2="sin⁻¹">sin</button>
+        <button type="button" class="btn btn-sci" data-fn="cos" data-fn2="acos" data-label="cos" data-label2="cos⁻¹">cos</button>
+        <button type="button" class="btn btn-sci" data-fn="tan" data-fn2="atan" data-label="tan" data-label2="tan⁻¹">tan</button>
+        <button type="button" class="btn btn-sci" data-fn="log" data-fn2="log2" data-label="log" data-label2="log₂">log</button>
+        <button type="button" class="btn btn-sci" data-fn="ln" data-fn2="exp" data-label="ln" data-label2="eˣ">ln</button>
+
+        <!-- Row 3: Powers & Roots -->
+        <button type="button" class="btn btn-sci" data-power="2" data-power2="3" data-label="x²" data-label2="x³">x²</button>
+        <button type="button" class="btn btn-sci" data-insert="^" data-insert2="^(1/" data-label="xʸ" data-label2="ʸ√x">xʸ</button>
+        <button type="button" class="btn btn-sci" data-fn="sqrt" data-fn2="cbrt" data-label="√x" data-label2="∛x">√x</button>
+        <button type="button" class="btn btn-sci" data-fn="pow10" data-fn2="pow2" data-label="10ˣ" data-label2="2ˣ">10ˣ</button>
+        <button type="button" class="btn btn-sci" data-fn="inv" data-fn2="abs" data-label="1/x" data-label2="|x|">1/x</button>
+
+        <!-- Row 4: Fractions, Parentheses, Factorial, Divide -->
+        <button type="button" class="btn btn-sci" data-insert="/" title="Fraction bar (a/b)">a/b</button>
+        <button type="button" class="btn btn-sci" data-insert="(">(</button>
+        <button type="button" class="btn btn-sci" data-insert=")">)</button>
+        <button type="button" class="btn btn-sci" data-insert="!" title="Factorial">n!</button>
+        <button type="button" class="btn btn-op" data-insert="÷" aria-label="Divide">&divide;</button>
+
+        <!-- Row 5: Pi, 7, 8, 9, Multiply -->
+        <button type="button" class="btn btn-sci" data-insert="π">&pi;</button>
+        <button type="button" class="btn" data-insert="7">7</button>
+        <button type="button" class="btn" data-insert="8">8</button>
+        <button type="button" class="btn" data-insert="9">9</button>
+        <button type="button" class="btn btn-op" data-insert="×" aria-label="Multiply">&times;</button>
+
+        <!-- Row 6: e, 4, 5, 6, Subtract -->
+        <button type="button" class="btn btn-sci" data-insert="e">e</button>
+        <button type="button" class="btn" data-insert="4">4</button>
+        <button type="button" class="btn" data-insert="5">5</button>
+        <button type="button" class="btn" data-insert="6">6</button>
+        <button type="button" class="btn btn-op" data-insert="−" aria-label="Subtract">&minus;</button>
+
+        <!-- Row 7: mod, 1, 2, 3, Add -->
+        <button type="button" class="btn btn-sci" data-insert=" mod ">mod</button>
+        <button type="button" class="btn" data-insert="1">1</button>
+        <button type="button" class="btn" data-insert="2">2</button>
+        <button type="button" class="btn" data-insert="3">3</button>
+        <button type="button" class="btn btn-op" data-insert="+" aria-label="Add">+</button>
+
+        <!-- Row 8: Sign, 0, Decimal, Backspace, Equals -->
+        <button type="button" class="btn btn-util" data-action="sign" aria-label="Toggle sign">&plusmn;</button>
+        <button type="button" class="btn" data-insert="0">0</button>
+        <button type="button" class="btn" data-insert="." aria-label="Decimal point">.</button>
+        <button type="button" class="btn btn-util" data-action="backspace" aria-label="Backspace">&#9003;</button>
+        <button type="button" class="btn btn-eq" data-action="equals" aria-label="Equals">=</button>
+      </div>
+    </section>
+
+    <aside id="history-panel" class="history-panel" hidden aria-label="Calculation history">
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" id="clear-history" class="clear-history">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">No calculations yet.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
