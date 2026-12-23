@@ -235,17 +235,36 @@
     updateDisplay();
   }
 
+  class ApiValidationError extends Error {}
+
   async function postJson(url, body) {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.error || "Calculation error.");
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const contentType = response.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new ApiValidationError(data.error || "Calculation error.");
+        }
+        return data;
+      }
+    } catch (err) {
+      if (err instanceof ApiValidationError || !window.LocalCalculatorEngine) {
+        throw err;
+      }
     }
-    return data;
+
+    if (url === "/api/evaluate") {
+      return window.LocalCalculatorEngine.evaluateExpression(body.expression, body.angle_unit);
+    }
+    if (url === "/api/convert") {
+      return window.LocalCalculatorEngine.toggleFractionDecimal(body.value);
+    }
+    throw new Error("Unsupported endpoint.");
   }
 
   async function evaluate() {
